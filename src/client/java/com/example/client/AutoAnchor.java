@@ -11,7 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.world.phys.Vec3;
 
 public class AutoAnchor {
     private static KeyMapping key;
@@ -21,8 +21,8 @@ public class AutoAnchor {
     public static void init() {
         key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.voidx.autoanchor",
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_V,
+            InputConstants.KEY_V,
+            // key V
             KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(AutoAnchor::tick);
     }
@@ -36,7 +36,7 @@ public class AutoAnchor {
 
     private static void use(Minecraft mc, BlockHitResult hit) {
         mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
-        mc.player.swing(InteractionHand.MAIN_HAND);
+        mc.player.swing(InteractionHand.MAIN_HAND, true);
     }
 
     private static void tick(Minecraft mc) {
@@ -59,7 +59,7 @@ public class AutoAnchor {
             return;
         }
         BlockHitResult onAnchor = new BlockHitResult(
-            anchorPos.getCenter(), net.minecraft.core.Direction.UP, anchorPos, false);
+            Vec3.atCenterOf(anchorPos), net.minecraft.core.Direction.UP, anchorPos, false);
 
         if (step == 1) {
             int g = find(mc, Items.GLOWSTONE);
