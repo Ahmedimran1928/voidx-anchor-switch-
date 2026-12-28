@@ -36,7 +36,7 @@ public class AutoAnchor {
 
     private static void use(Minecraft mc, BlockHitResult hit) {
         mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
-        mc.player.swing(InteractionHand.MAIN_HAND, true);
+        // no swing animation
     }
 
     private static void tick(Minecraft mc) {
